@@ -37,7 +37,20 @@ config.keys = {
   { key = "c", mods = "CMD", action = wezterm.action.CopyTo("Clipboard") },
   { key = "v", mods = "CMD", action = wezterm.action({ PasteFrom = "Clipboard" }) },
   { key = "Enter", mods = "CMD|SHIFT", action = wezterm.action.ToggleFullScreen },
+  { key = "w", mods = "CMD", action = wezterm.action.CloseCurrentTab({ confirm = true }) },
   { key = "c", mods = "LEADER", action = wezterm.action.SpawnTab("CurrentPaneDomain") },
+
+  -- splits, held with just Cmd
+  -- wezterm's names describe the cut direction, not the divider: SplitHorizontal
+  -- puts panes side-by-side (vertical divider), SplitVertical stacks them
+  { key = "\\", mods = "CMD", action = wezterm.action.SplitHorizontal({ domain = "CurrentPaneDomain" }) },
+  { key = "-", mods = "CMD", action = wezterm.action.SplitVertical({ domain = "CurrentPaneDomain" }) },
+
+  -- pane nav, hjkl shifted one key right: j=left, k=up, l=down, ;=right
+  { key = "j", mods = "CMD|SHIFT", action = wezterm.action.ActivatePaneDirection("Left") },
+  { key = "k", mods = "CMD|SHIFT", action = wezterm.action.ActivatePaneDirection("Up") },
+  { key = "l", mods = "CMD|SHIFT", action = wezterm.action.ActivatePaneDirection("Down") },
+  { key = ";", mods = "CMD|SHIFT", action = wezterm.action.ActivatePaneDirection("Right") },
 }
 
 return config
