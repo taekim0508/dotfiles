@@ -31,10 +31,9 @@ local maximize_window = wezterm.action_callback(function(window, _pane)
   window:maximize()
 end)
  
-config.disable_default_key_bindings = true
+config.disable_default_key_bindings = false
 config.leader = { key = "Space", mods = "SHIFT" }
 config.keys = {
-  { key = "c", mods = "CMD", action = wezterm.action.CopyTo("Clipboard") },
   { key = "v", mods = "CMD", action = wezterm.action({ PasteFrom = "Clipboard" }) },
   { key = "Enter", mods = "CMD|SHIFT", action = wezterm.action.ToggleFullScreen },
   { key = "w", mods = "CMD", action = wezterm.action.CloseCurrentTab({ confirm = true }) },
