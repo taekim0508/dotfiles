@@ -31,7 +31,7 @@ local maximize_window = wezterm.action_callback(function(window, _pane)
   window:maximize()
 end)
  
-config.disable_default_key_bindings = false
+config.disable_default_key_bindings = true
 config.leader = { key = "Space", mods = "SHIFT" }
 config.keys = {
   { key = "v", mods = "CMD", action = wezterm.action({ PasteFrom = "Clipboard" }) },
